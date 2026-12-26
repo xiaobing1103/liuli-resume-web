@@ -1,0 +1,25 @@
+{
+  "name": "liuli-resume-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "diagrams": "node scripts/build-flow-images.mjs",
+    "build": "vite build && node scripts/build-case-pages.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.90.0",
+    "vue": "^3.5.29",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.4",
+    "playwright": "1.64.1",
+    "vite": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

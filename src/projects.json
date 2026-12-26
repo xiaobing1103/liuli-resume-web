@@ -1,0 +1,263 @@
+[
+  {
+    "id": "shopify",
+    "title": "TekMark Shopify 商城",
+    "area": "品牌电商",
+    "icon": "shopping",
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "Canvas"
+    ],
+    "category": "tekmark",
+    "links": [
+      {
+        "label": "品牌官网",
+        "url": "https://tekmarkcard.com/"
+      }
+    ],
+    "purpose": "让访客了解、选购并定制 NFC 实体名片，从商品浏览进入定制和购买流程。",
+    "approach": "以 Shopify Liquid 和 JSON 模板组织商品详情，把定制画布做成独立主题区块，按商品页面配置组合展示，并衔接加购。",
+    "challenge": "定制款和常规商品的页面结构不同。将商品信息、编辑器与加购界面拆开，分别维护商品配置和定制交互，减少在不同商品页重复改动。"
+  },
+  {
+    "id": "personal",
+    "title": "TekMark 个人名片端",
+    "area": "移动应用",
+    "icon": "mobile",
+    "stack": [
+      "Expo",
+      "React Native",
+      "MFA"
+    ],
+    "category": "tekmark",
+    "links": [
+      {
+        "label": "个人端",
+        "url": "https://my.tkmk.app/"
+      }
+    ],
+    "purpose": "让个人用户创建和分享数字名片、交换联系信息，并通过邀请加入企业团队。",
+    "approach": "在 Expo / React Native 中串联邮箱和 Google 登录、登录后邀请查询、用户确认和入团流程，用 Playwright 覆盖 Web 端的分支。",
+    "challenge": "邀请可能在登录后才发现，也可能被邮箱校验或 MFA 中断。按验证结果恢复待处理的入团流程，并处理无邀请、拒绝邀请与验证失败等分支。"
+  },
+  {
+    "id": "team",
+    "title": "TekMark 团队管理端",
+    "area": "团队协作",
+    "icon": "team",
+    "stack": [
+      "React",
+      "TypeScript",
+      "权限策略"
+    ],
+    "category": "tekmark",
+    "links": [
+      {
+        "label": "团队端",
+        "url": "https://teams.tkmk.app/"
+      }
+    ],
+    "purpose": "让企业管理员集中管理团队名片、成员和品牌模板，按团队要求配置登录验证。",
+    "approach": "在 React 后台将成员邀请拆成预检、确认和发送，统一展示重复邀请、角色及席位相关提示。团队与成员的 MFA 策略对接同一套接口约定。",
+    "challenge": "成员列表的勾选状态需要与服务端策略一致。区分团队级策略与成员级强制项，保存时清理已取消的成员配置，重新加载时以服务端返回回显。"
+  },
+  {
+    "id": "admin",
+    "title": "TekMark 企业管理后台",
+    "area": "企业后台",
+    "icon": "layout",
+    "stack": [
+      "Vue 3",
+      "Ant Design Vue",
+      "动态路由"
+    ],
+    "category": "tekmark",
+    "links": [],
+    "purpose": "供平台运营人员维护企业账户、名片席位和实体卡设备，处理批量导入及日常查询。",
+    "approach": "用 Vue 3、TypeScript 和 Ant Design Vue 在团队详情中串联成员、席位及设备管理，增加实体卡导入，并接入现有动态权限路由和多语言体系。",
+    "challenge": "团队席位、设备绑定与导入需要适配不同接口的数据粒度。设备按服务端分页并支持绑定人搜索，导入弹窗独立展示卡片类型，便于运营确认选中的实体卡。"
+  },
+  {
+    "id": "preview",
+    "title": "名片模板预览组件库",
+    "area": "跨端组件",
+    "icon": "layers",
+    "stack": [
+      "React",
+      "Vue 3",
+      "npm"
+    ],
+    "category": "tekmark",
+    "links": [],
+    "purpose": "让编辑人员与访客在不同端看到一致的名片效果，并通过预览检查模板与成员信息。",
+    "approach": "将页面样式、组件配置和业务数据交给同一 React 渲染器。React 宿主直接接入，Vue 后台通过 createRoot 桥接，组件库通过 npm 供各端复用。",
+    "challenge": "团队默认模板与成员自定义内容需要按字段合并，团队、个人及 Web 访客的预览还要保持一致。把模板合并放在渲染前处理，并约定宿主的依赖与样式加载方式。"
+  },
+  {
+    "id": "ai",
+    "title": "边界 AI 多端应用",
+    "area": "多模型对话",
+    "icon": "sparkles",
+    "stack": [
+      "React",
+      "TypeScript",
+      "SSE"
+    ],
+    "category": "work",
+    "links": [
+      {
+        "label": "项目网站",
+        "url": "https://ai1foo.com/"
+      }
+    ],
+    "purpose": "让用户在网页、iOS 和微信小程序中使用多个模型进行对话、写作与内容生成。",
+    "approach": "主导从 Android 原生向 React + TypeScript 迁移。封装统一模型调用接口，在状态层保存会话上下文，协同交付 Web、iOS 和小程序。",
+    "challenge": "不同模型的流式响应格式和到达节奏不同。将 SSE / WebSocket 数据整理为统一事件，再增量更新对话，避免展示层各自处理协议差异。"
+  },
+  {
+    "id": "cmb",
+    "title": "招商银行金融合规平台",
+    "area": "企业合规",
+    "icon": "shield",
+    "stack": [
+      "Angular",
+      "Vue",
+      "qiankun"
+    ],
+    "category": "work",
+    "links": [],
+    "purpose": "支持银行内部发起监督检查、开展监管评价、记录违规积分并组织员工合规培训。",
+    "approach": "在 Vue 与 Angular 微前端中开发监督检查、监管评价和违规积分，抽取组织树及权限逻辑，并将合规培训流程适配到 Vue H5。",
+    "challenge": "多个历史子应用需要共享登录和机构选择。通过微前端基座维护跨应用消息，封装权限相关交互，并在 H5 重写依赖 Angular 的机构选择器。"
+  },
+  {
+    "id": "pdm",
+    "title": "惠生 BOM 与船舶 PDM",
+    "area": "工程可视化",
+    "icon": "box",
+    "stack": [
+      "Vue 3",
+      "Canvas",
+      "Konva"
+    ],
+    "category": "work",
+    "links": [],
+    "purpose": "为船舶工程人员管理物料清单和设备资料，并在船舶视图中定位电缆与设备。",
+    "approach": "用 Canvas / Konva 渲染船舶电缆和设备，抽取图形对象、坐标转换及表格逻辑，并参与旧后台向 Vue 3 迁移。",
+    "challenge": "船舶业务坐标和画布坐标的原点、方向与比例不同。集中处理坐标映射，让电缆线与设备按后端坐标定位，同时将重复表单抽成 JSON 配置。"
+  },
+  {
+    "id": "teamones",
+    "title": "Teamones 桌面端",
+    "area": "桌面应用",
+    "icon": "monitor",
+    "stack": [
+      "Electron",
+      "Vue",
+      "SQLite"
+    ],
+    "category": "work",
+    "links": [],
+    "purpose": "为动画制作团队安排制作任务、登记工时和打卡，并在内部桌面端协作。",
+    "approach": "以 Electron、Vue 和 Node.js 构建工时与打卡模块，将系统窗口事件和本地文件操作放在主进程，界面通过进程通信调用。",
+    "challenge": "弱网时连续点击侧栏会造成重复渲染，通过节流约束触发频率。结合 SQLite 本地读写，并分别处理窗口缩放和系统通知的生命周期。"
+  },
+  {
+    "id": "english",
+    "title": "英语备考网",
+    "area": "在线学习",
+    "icon": "book",
+    "stack": [
+      "React",
+      "Node.js",
+      "SQLite"
+    ],
+    "category": "personal",
+    "links": [
+      {
+        "label": "GitHub（需权限）",
+        "url": "https://github.com/xiaobing1103/english-a-study"
+      },
+      {
+        "label": "在线体验（HTTP）",
+        "url": "http://38.76.202.36/"
+      }
+    ],
+    "purpose": "帮助英语考生完成模拟考试、专项刷题和词汇复习，并按答题和记忆记录追踪学习进度。",
+    "approach": "用 React、TypeScript、Node.js 和 SQLite 做成可自部署的学习站。把考试时长、题型和分值做成配置，练习记录、收藏和单词计划按账号保存。",
+    "challenge": "刷新续考要恢复答题与剩余时间，客观题统一由服务端判分。资料导入先预览和校验，再以事务提交，避免重复题号或缺失音频造成半批入库。"
+  },
+  {
+    "id": "wqsf",
+    "title": "万企商服通",
+    "area": "企业报单",
+    "icon": "workflow",
+    "stack": [
+      "uni-app",
+      "Spring Boot",
+      "OpenAPI"
+    ],
+    "category": "personal",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/xiaobing1103/wqsf"
+      },
+      {
+        "label": "客户 H5",
+        "url": "https://38.76.202.36/#/"
+      },
+      {
+        "label": "管理后台",
+        "url": "https://38.76.202.36/admin/"
+      }
+    ],
+    "purpose": "让企业客户在线报单、上传和补交资料，让运营人员审核、跟进进度及导出归档。",
+    "approach": "用 uni-app、Vue 管理后台、Spring Boot 和 MySQL 实现企业报单与审核。维护 OpenAPI 契约供客户端生成接口，本地联调报单、补件、交接和导出。",
+    "challenge": "小程序和后台对同一单据承担不同职责。以后端单据状态约束各角色的可执行操作，串联补件、重提和审核，并结合附件存储验证 Excel / ZIP 导出。",
+    "note": "演示站的 HTTPS 证书待续期。"
+  },
+  {
+    "id": "kaesi",
+    "title": "凯西脚本助手",
+    "area": "Android 工具",
+    "icon": "terminal",
+    "stack": [
+      "Kotlin",
+      "Python",
+      "WebSocket"
+    ],
+    "category": "tools",
+    "links": [
+      {
+        "label": "GitHub（需权限）",
+        "url": "https://github.com/xiaobing1103/kaesi"
+      }
+    ],
+    "purpose": "为个人游戏脚本提供 Android 端运行控制，通过浮窗启停授权的截图与预设触屏操作。",
+    "approach": "用 Kotlin / Jetpack Compose 开发 Android 控制端，把浮窗、MediaProjection 截屏和无障碍手势分别封装为服务。Python 客户端补充桌面窗口采集。",
+    "challenge": "截图回包滞后时，旧指令可能落到新画面。WebSocket 保持单帧在途，按请求 ID 匹配回包并丢弃过期指令，执行前校验坐标并按设备分辨率缩放。"
+  },
+  {
+    "id": "tft",
+    "title": "云顶之弈赛季数据工具",
+    "area": "数据采集",
+    "icon": "database",
+    "stack": [
+      "Python",
+      "JSON",
+      "数据归档"
+    ],
+    "category": "tools",
+    "links": [
+      {
+        "label": "GitHub / xiaobing1103",
+        "url": "https://github.com/xiaobing1103/TFT_Spider"
+      }
+    ],
+    "purpose": "把官方发布的棋子、羁绊、装备和强化符文整理成可复用的数据，供赛季资料页、版本对比和阵容研究使用。",
+    "approach": "用 Python 按赛季采集并保存原始响应，将字段清洗为统一的 JSON 和 Python 数据，并提供历史重建与批量校验脚本。",
+    "challenge": "官方接口随赛季更新，旧版数据可能被覆盖或出现图片失效。将历史版本绑定到固定接口或本地快照，记录失效链接和缺失字段，避免新赛季数据混入旧档。"
+  }
+]

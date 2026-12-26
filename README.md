@@ -1,0 +1,25 @@
+# 刘立的在线简历
+
+[查看在线简历](https://xiaobing1103.github.io/liuli-resume-web/)
+
+使用 Vue 3、Vue Router 和 Vite。项目摘要在 `src/projects.json`，案例正文在 `src/case-studies.js`，架构、模块及流程图数据在 `src/case-architecture.js`。
+
+## 本地开发
+
+使用 Node.js 22.12 或更高版本和 pnpm 10。
+
+```sh
+pnpm install
+pnpm dev
+pnpm build
+```
+
+更新流程图数据后，在装有中文字体的环境运行 `pnpm exec playwright install chromium`，然后运行 `pnpm diagrams`，生成的 PNG 保存在 `public/flows/`。
+
+## 部署
+
+推送到 `main` 后，GitHub Actions 自动构建并发布 `dist/` 到 GitHub Pages。工作流设置 `PAGES_BASE_PATH=/liuli-resume-web/`。若要在网站上提供 PDF 下载，将可公开的简历保存为 `public/resume.pdf` 并提交。文件缺失时，Pages 版本会隐藏下载入口。
+
+默认构建仍使用原服务器路径 `/resume/` 和同站 PDF 地址 `/resume.pdf`。每个案例会生成独立的 `projects/<id>/index.html`，支持直接打开和刷新。
+
+项目使用 [Resaizu 霓虹作品集](https://github.com/Resaizu/portfolio) 的配色与双色发光描边，保留原 MIT 许可证。图标来自 Lucide。
