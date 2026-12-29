@@ -14,7 +14,18 @@ pnpm dev
 pnpm build
 ```
 
-更新流程图数据后，在装有中文字体的环境运行 `pnpm exec playwright install chromium`，然后运行 `pnpm diagrams`，生成的 PNG 保存在 `public/flows/`。
+更新流程图数据后，在装有中文字体的环境运行 `pnpm exec playwright install chromium`，然后运行 `pnpm diagrams`，生成的 PNG 保存在 `public/flows/`。也可以只更新指定案例，例如 `pnpm diagrams lumenwilds`。
+
+## 更新两页 PDF
+
+在 `src/projects.json` 中为项目的体验链接设置 `"primary": true`。萤境和英语备考网的案例页与 PDF 从这里读取同一个体验地址。修改地址或简历正文后，在项目根目录运行以下命令并提交生成的 `public/resume.pdf`。
+
+```sh
+python -m pip install reportlab fonttools qrcode
+python scripts/build-resume.py
+```
+
+脚本默认使用 Windows 的 `C:/Windows/Fonts/NotoSansSC-VF.ttf`。在其他环境请将 `RESUME_FONT` 设为 Noto Sans SC 可变字体的 TTF 路径。
 
 ## 部署
 

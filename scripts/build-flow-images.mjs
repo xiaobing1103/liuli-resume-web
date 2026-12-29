@@ -4,6 +4,9 @@ import { chromium } from 'playwright'
 import architecture from '../src/case-architecture.js'
 
 const projects = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'))
+const selected = process.argv.slice(2)
+const targets = selected.length ? projects.filter(project => selected.includes(project.id)) : projects
+if (selected.some(id => !targets.some(project => project.id === id))) throw new Error('未找到指定的项目')
 const output = new URL('../public/flows/', import.meta.url)
 await mkdir(output, { recursive: true })
 
@@ -98,7 +101,7 @@ const browser = await chromium.launch({ channel: process.env.FLOW_BROWSER_CHANNE
 try {
   for (const [mobile, width, suffix] of [[false, 1240, ''], [true, 660, '-mobile']]) {
     const page = await browser.newPage({ viewport: { width, height: 800 }, deviceScaleFactor: 1, locale: 'zh-CN' })
-    for (const project of projects) {
+    for (const project of targets) {
       const data = architecture[project.id]
       if (!data || data.flow.length !== 6) throw new Error('Flow requires six steps: ' + project.id)
       await page.setContent(diagram(project, data, mobile))
@@ -109,7 +112,7 @@ try {
     }
     await page.close()
   }
-  console.log('Generated ' + projects.length * 2 + ' flow images for desktop and mobile.')
+  console.log('Generated ' + targets.length * 2 + ' flow images for desktop and mobile.')
 } finally {
   await browser.close()
 }

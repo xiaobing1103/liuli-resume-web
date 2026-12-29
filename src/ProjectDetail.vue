@@ -11,6 +11,7 @@ const pdfUrl = import.meta.env.RESUME_PDF_URL
 const route = useRoute()
 const study = computed(() => props.project && caseStudies[props.project.id])
 const implementation = computed(() => props.project && caseArchitecture[props.project.id])
+const demo = computed(() => props.project?.links.find(link => link.primary))
 const flowImage = computed(() => import.meta.env.BASE_URL + 'flows/' + props.project?.id)
 const flowAlt = computed(() => implementation.value?.flow.map(([title, body]) => title + '，' + body).join(' → '))
 const query = computed(() => typeof route.query.category === 'string' ? { category: route.query.category } : {})
@@ -53,7 +54,12 @@ const sections = [
         <p class="case-purpose">{{ project.purpose }}</p>
         <ul class="tags" aria-label="技术栈"><li v-for="tech in project.stack" :key="tech">{{ tech }}</li></ul>
       </div>
-      <a v-if="pdfUrl" class="button secondary case-pdf" :href="pdfUrl" target="_blank" rel="noopener noreferrer"><Download :size="17" /> PDF 简历</a>
+      <div class="case-actions">
+        <a v-if="demo" class="button primary" :href="demo.url" target="_blank" rel="noopener noreferrer">
+          {{ demo.label }} <ArrowUpRight :size="16" />
+        </a>
+        <a v-if="pdfUrl" class="button secondary" :href="pdfUrl" target="_blank" rel="noopener noreferrer"><Download :size="17" /> PDF 简历</a>
+      </div>
     </header>
 
     <div class="case-layout">

@@ -164,6 +164,28 @@
     "challenge": "弱网时连续点击侧栏会造成重复渲染，通过节流约束触发频率。结合 SQLite 本地读写，并分别处理窗口缩放和系统通知的生命周期。"
   },
   {
+    "id": "lumenwilds",
+    "title": "萤境 · Lumenwilds",
+    "area": "3D 动作游戏",
+    "icon": "gamepad",
+    "stack": [
+      "Three.js",
+      "TypeScript",
+      "WebGL 2"
+    ],
+    "category": "personal",
+    "links": [
+      {
+        "label": "在线试玩",
+        "url": "http://103.85.226.106/games/lumenwilds/",
+        "primary": true
+      }
+    ],
+    "purpose": "一款斜俯视 3D Roguelike。玩家从 7 名角色中选择一位，用专属武器闯过 8 张地图，在关卡之间选择新技能或强化已有能力。",
+    "approach": "用 TypeScript 编写战斗与关卡逻辑，Three.js 负责骨骼动作和特效。开发时通过独立的 WebSocket 工作台调整技能参数并回放动作。",
+    "challenge": "将战斗判定固定在 60 Hz，按渲染耗时调整分辨率。结算时冻结敌人、机关和残留技能，防止选择奖励期间继续掉血。"
+  },
+  {
     "id": "english",
     "title": "英语备考网",
     "area": "在线学习",
@@ -176,17 +198,18 @@
     "category": "personal",
     "links": [
       {
-        "label": "GitHub（需权限）",
-        "url": "https://github.com/xiaobing1103/english-a-study"
+        "label": "体验英语备考网",
+        "url": "http://103.85.226.106/",
+        "primary": true
       },
       {
-        "label": "在线体验（HTTP）",
-        "url": "http://38.76.202.36/"
+        "label": "GitHub（需权限）",
+        "url": "https://github.com/xiaobing1103/english-a-study"
       }
     ],
     "purpose": "帮助英语考生完成模拟考试、专项刷题和词汇复习，并按答题和记忆记录追踪学习进度。",
     "approach": "用 React、TypeScript、Node.js 和 SQLite 做成可自部署的学习站。把考试时长、题型和分值做成配置，练习记录、收藏和单词计划按账号保存。",
-    "challenge": "刷新续考要恢复答题与剩余时间，客观题统一由服务端判分。资料导入先预览和校验，再以事务提交，避免重复题号或缺失音频造成半批入库。"
+    "challenge": "服务端保存考试截止时间，以版本号校验自动保存请求。多页同时答题时拒绝过期写入，保留当前输入并允许重新加载最新进度。"
   },
   {
     "id": "wqsf",

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import {
   ArrowDown, ArrowDownToLine, ArrowUpRight, BookOpen, Box, Braces, BriefcaseBusiness,
-  Database, GraduationCap, Layers3, LayoutDashboard, MapPin,
+  Database, Gamepad2, GraduationCap, Layers3, LayoutDashboard, MapPin,
   Monitor, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Terminal, Users, Workflow,
 } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -20,11 +20,11 @@ const filters = [
 const glyphs = {
   shopping: ShoppingBag, mobile: Smartphone, team: Users, layout: LayoutDashboard,
   layers: Layers3, sparkles: Sparkles, shield: ShieldCheck, box: Box, monitor: Monitor,
-  book: BookOpen, workflow: Workflow, terminal: Terminal, database: Database,
+  book: BookOpen, gamepad: Gamepad2, workflow: Workflow, terminal: Terminal, database: Database,
 }
 const groups = [
   { name: '前端架构', icon: Braces, terms: ['TypeScript', 'React', 'Vue 2 / 3', 'Angular', '状态管理', '动态路由'] },
-  { name: '跨端与图形', icon: Layers3, terms: ['Expo / React Native', 'uni-app', 'Electron', 'Shopify Liquid', 'Canvas / Konva'] },
+  { name: '跨端与图形', icon: Layers3, terms: ['Expo / React Native', 'uni-app', 'Electron', 'Shopify Liquid', 'Canvas / Konva', 'Three.js / WebGL 2'] },
   { name: '构建与交付', icon: Workflow, terms: ['Vite', 'Webpack', 'qiankun', 'Playwright', 'Docker', 'Jenkins', 'Nginx'] },
   { name: '服务与工具', icon: Terminal, terms: ['Node.js', 'SQLite', 'Spring Boot', 'MySQL', 'Python', 'Kotlin'] },
 ]
