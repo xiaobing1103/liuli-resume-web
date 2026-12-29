@@ -165,6 +165,7 @@ svg { flex-shrink: 0; }
 .education svg, .skill-card svg { color: #a5f7ff; }
 .education h3 { margin: 10px 0 16px; }
 .education strong { font-size: 19px; }
+.education p + strong { display: block; margin-top: 14px; }
 .education .language { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 13px; }
 .skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
 .skill-card { padding: 17px; }

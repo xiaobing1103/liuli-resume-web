@@ -126,9 +126,10 @@ function filter(key) {
         <aside class="education">
           <GraduationCap :size="24" />
           <h3>教育经历</h3>
+          <strong>湖南网络工程职业学院</strong>
+          <p>专科（第一学历）</p>
           <strong>深圳大学</strong>
           <p>视觉传达设计本科</p>
-          <p>2021.09–2025.09</p>
           <p class="language">日语 N2 相当</p>
         </aside>
       </div>
