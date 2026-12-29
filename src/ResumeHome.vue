@@ -29,7 +29,7 @@ const groups = [
   { name: '服务与工具', icon: Terminal, terms: ['Node.js', 'SQLite', 'Spring Boot', 'MySQL', 'Python', 'Kotlin'] },
 ]
 const positions = [
-  { dates: '2025.11–至今', company: '广州天码汇科有限公司', role: '高级前端开发工程师' },
+  { dates: '2025.11–2027.01.31', company: '广州天码汇科有限公司', role: '高级前端开发工程师' },
   { dates: '2023.10–2025.11', company: '中山市域方科技有限公司', role: '高级前端开发工程师' },
   { dates: '2023.02–2023.06', company: '广州红帆科技有限公司', role: '中级前端开发工程师（短期项目）' },
   { dates: '2020.12–2022.11', company: '和合信诺大数据有限公司', role: '中级前端开发工程师' },
@@ -50,7 +50,7 @@ function filter(key) {
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="hero-label"><MapPin :size="15" /> 广州 <span></span> 在职</p>
+        <p class="hero-label"><MapPin :size="15" /> 广州 <span></span> 已离职</p>
         <h1 id="name">刘立<span>.</span></h1>
         <h2>高级前端开发工程师</h2>
         <p class="intro">2019 年起从事前端开发，交付企业后台、移动应用和电商项目。专注跨框架组件复用、复杂业务流程与前端工程化。</p>
@@ -62,7 +62,7 @@ function filter(key) {
         </div>
       </div>
 
-      <aside class="hero-visual" aria-label="当前工作与技术栈">
+      <aside class="hero-visual" aria-label="最近工作经历与技术栈">
         <div class="orbit orbit-one" aria-hidden="true"></div>
         <div class="orbit orbit-two" aria-hidden="true"></div>
         <div class="orbit orbit-three" aria-hidden="true"></div>
@@ -73,8 +73,8 @@ function filter(key) {
             <Terminal :size="16" />
           </div>
           <div class="stack-body">
-            <div class="stack-role"><BriefcaseBusiness :size="17" /><span>广州天码汇科有限公司</span></div>
-            <p>2025.11 至今</p>
+            <div class="stack-role"><BriefcaseBusiness :size="17" /><span>{{ positions[0].company }}</span></div>
+            <p>{{ positions[0].dates }}</p>
             <div class="stack-lines">
               <div><span>前端</span><strong>TypeScript · React · Vue</strong></div>
               <div><span>跨端</span><strong>Expo · uni-app · Electron</strong></div>
@@ -118,7 +118,7 @@ function filter(key) {
       <div class="section-heading"><div><h2 id="experience-title">工作<span>经历</span></h2></div></div>
       <div class="experience-layout">
         <ol class="timeline">
-          <li v-for="(job, index) in positions" :key="job.company" :class="{ current: index === 0 }">
+          <li v-for="job in positions" :key="job.company">
             <span class="job-dates">{{ job.dates }}</span>
             <div><h3>{{ job.company }}</h3><p>{{ job.role }}</p></div>
           </li>
@@ -127,7 +127,7 @@ function filter(key) {
           <GraduationCap :size="24" />
           <h3>教育经历</h3>
           <strong>湖南网络工程职业学院</strong>
-          <p>专科（第一学历）</p>
+          <p>专科</p>
           <strong>深圳大学</strong>
           <p>视觉传达设计本科</p>
           <p class="language">日语 N2 相当</p>
