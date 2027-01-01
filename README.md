@@ -18,6 +18,8 @@ pnpm build
 
 ## 更新两页 PDF
 
+网页和 PDF 共用 `src/profile.json` 中的联系方式。修改后请重新生成 PDF 并一起提交。
+
 在 `src/projects.json` 中为项目的体验链接设置 `"primary": true`。萤境和英语备考网的案例页与 PDF 从这里读取同一个体验地址。修改地址或简历正文后，在项目根目录运行以下命令并提交生成的 `public/resume.pdf`。
 
 ```sh

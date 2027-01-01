@@ -17,6 +17,7 @@ from reportlab.pdfgen.canvas import Canvas
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://xiaobing1103.github.io/liuli-resume-web/"
 GITHUB = "https://github.com/xiaobing1103"
+PROFILE = json.loads((ROOT / "src/profile.json").read_text("utf-8"))
 PROJECTS = {p["id"]: p for p in json.loads((ROOT / "src/projects.json").read_text("utf-8"))}
 FONT = Path(os.getenv("RESUME_FONT", "C:/Windows/Fonts/NotoSansSC-VF.ttf"))
 WIDTH, HEIGHT = A4
@@ -28,7 +29,7 @@ def register_fonts():
     font = TTFont(FONT)
     glyphs = Path(__file__).read_text("utf-8") + "".join(p["title"] for p in PROJECTS.values())
     small = subset.Subsetter()
-    small.populate(text=glyphs + "".join(map(chr, range(32, 127))))
+    small.populate(text=glyphs + PROFILE["contact"] + "".join(map(chr, range(32, 127))))
     small.subset(font)
     for weight in (400, 600, 750):
         face = instantiateVariableFont(font, {"wght": weight})
@@ -128,6 +129,8 @@ def profile():
     pdf.setStrokeColor(HexColor(RULE))
     pdf.line(120, HEIGHT - 82, 120, HEIGHT - 92)
     text(133.5, 91, "github.com/xiaobing1103", 10.4, 600, TEAL, url=GITHUB)
+    pdf.line(277, HEIGHT - 82, 277, HEIGHT - 92)
+    text(290, 91, f"联系方式 {PROFILE['contact']}", 10.4, 600, TEAL, limit=470)
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
     qr.add_data(SITE)
     qr.make(fit=True)

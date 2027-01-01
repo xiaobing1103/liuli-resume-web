@@ -298,6 +298,7 @@ svg { flex-shrink: 0; }
   .case-pagination strong { font-size: 13px; }
 }
 @media (max-width: 360px) {
+  .hero-label { gap: 5px; }
   .timeline li { grid-template-columns: 1fr; gap: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -6,6 +6,7 @@ import {
   Monitor, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Terminal, Users, Workflow,
 } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
+import profile from './profile.json'
 import projects from './projects.json'
 import caseArchitecture from './case-architecture'
 
@@ -50,7 +51,9 @@ function filter(key) {
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="hero-label"><MapPin :size="15" /> 广州 <span></span> 已离职</p>
+        <p class="hero-label">
+          <MapPin :size="15" /> 广州 <span></span> 已离职 <span></span> 联系方式 {{ profile.contact }}
+        </p>
         <h1 id="name">刘立<span>.</span></h1>
         <h2>高级前端开发工程师</h2>
         <p class="intro">2019 年起从事前端开发，交付企业后台、移动应用和电商项目。专注跨框架组件复用、复杂业务流程与前端工程化。</p>
